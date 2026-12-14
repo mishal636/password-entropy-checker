@@ -2,6 +2,9 @@ import re
 import math
 import string
 
+# Below this many bits, a password is reported as weak.
+MINIMUM_BITS = 60
+
 def calculate_charset_size(password):
     charset = 0
     if re.search(r'[a-z]', password):
@@ -43,7 +46,7 @@ def main():
         return
     entropy_value = calculate_entropy(password)
     print(f"\nEntropy: {entropy_value:.2f} bits")
-    if entropy_value < 30:
+    if entropy_value < MINIMUM_BITS:
         display_suggestions(password)
     else:
         print("✅ Strong password detected.")
